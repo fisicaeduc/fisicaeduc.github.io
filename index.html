@@ -9,154 +9,148 @@
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: #000000;
-      font-family: 'Inter', sans-serif;
-      color: #f5d36c;
-      min-height: 100dvh;
-      display: flex;
-      justify-content: center;
-    }
-    .app-container {
-      display: flex;
-      width: 100%;
-      max-width: 960px;
-      min-height: 100dvh;
-      background-color: #000000;
-    }
-    .sidebar {
-      width: 24%;
-      flex-shrink: 0;
-      background-color: #000000;
-      overflow: hidden;
-    }
-    .sidebar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-    .main-content {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 16px 0;
-      background-color: #000000;
-    }
-    .header-app {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      width: 100%;
-    }
-    .img-newton { width: 145px; max-width: 55%; height: auto; display: block; margin-bottom: 6px; }
-    .img-logo { width: 290px; max-width: 92%; height: auto; display: block; margin-bottom: 2px; }
-    .professor {
-      font-family: 'Alex Brush', cursive;
-      font-size: clamp(1.7rem, 4.5vw, 2.3rem);
-      color: #ffffff;
-      margin-top: 2px;
-    }
-    .menu-botoes {
-      width: 100%;
-      max-width: 390px;
-      display: flex;
-      flex-direction: column;
-      margin-top: 14px;
-      gap: 18px;
-    }
+    body { background: #000; color: #f5d36c; font-family: 'Inter', sans-serif; }
+    .app-shell { display: flex; width: 100%; min-height: 100dvh; background: #000; }
+    .sidebar { flex-shrink: 0; overflow: hidden; background: #000; }
+    .sidebar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .main-area { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; background: #000; overflow: hidden; }
+    .bg-layer { position: absolute; inset: 0; background-size: cover; background-position: center; pointer-events: none; z-index: 0; }
+    .content-layer { position: relative; z-index: 1; width: 100%; height: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; }
+    .header-app { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .professor { font-family: 'Alex Brush', cursive; color: #fff; line-height: 1.05; }
     .btn-card {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: #0a0a0a;
-      border: 1px solid rgba(245, 211, 108, 0.55);
-      border-radius: 12px;
-      padding: 13px 16px;
-      color: #f5d36c;
-      text-decoration: none;
-      font-size: clamp(0.88rem, 2.8vw, 1rem);
-      font-weight: 600;
-      transition: all 0.2s ease;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(10, 10, 12, 0.88); border: 1px solid rgba(245, 211, 108, 0.58);
+      border-radius: 12px; color: #f5d36c; text-decoration: none; font-weight: 600;
+      transition: all 0.18s ease;
     }
-    .btn-card:hover {
-      background: rgba(245, 211, 108, 0.14);
-      border-color: #f5d36c;
-      transform: translateY(-1px);
+    .btn-card .icone {
+      position: absolute;
+      left: var(--btn-icon-x, 14px);
+      display: inline-flex; align-items: center; justify-content: center;
+      line-height: 1;
     }
-    .btn-card .icone { font-size: 1.2rem; line-height: 1; }
-    .rodape-img-wrap {
-      margin-top: auto;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      padding-top: 16px;
-      padding-bottom: env(safe-area-inset-bottom);
-      transform: translateY(-8px);
-      background-color: #000000;
+    .btn-card .btn-label-txt {
+      flex: 1;
+      text-align: center;
+      padding-left: calc(var(--btn-icon-x, 14px) + 1.3em + var(--btn-text-gap, 12px));
+      padding-right: 14px;
     }
-    .rodape-img-wrap img {
-      width: 100%;
-      height: auto;
+    .btn-card:hover { background: rgba(245, 211, 108, 0.16); border-color: #f5d36c; }
+    .footer-wrap { width: 100%; display: flex; justify-content: center; align-items: flex-end; }
+    .footer-wrap img { display: block; width: 100%; object-fit: contain; }
+
+    /* MOBILE */
+    .desktop-view { display: none; }
+    .mobile-view { display: flex; width: 100%; min-height: 100dvh; }
+    .mobile-view .sidebar { display: block; width: 14%; }
+    .mobile-view .sidebar img { object-position: 55% top; }
+    .mobile-view .main-area { padding: 0 12px; }
+    .mobile-view .bg-layer {
       display: block;
+      background-image: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.88)), url('./assets/fundo.jpg');
     }
-    @media (max-width: 480px) {
-      .main-content { padding: 14px 12px 0; }
-      .img-newton { width: 115px; }
-      .btn-card { padding: 11px 12px; }
+    .mobile-view .header-app { padding-top: 18px; }
+    .mobile-view .img-newton { width: 150px; max-width: 75%; height: auto; transform: translateY(-2px); }
+    .mobile-view .img-logo { width: 280px; max-width: 95%; height: auto; margin-top: 6px; transform: translateY(8px); }
+    .mobile-view .professor { font-size: 1.85rem; margin-top: 2px; transform: translateY(3px); }
+    .mobile-view .menu-list {
+      width: 100%; max-width: 235px; display: flex; flex-direction: column;
+      margin-top: 32px; gap: 24px;
+    }
+    .mobile-view .btn-card {
+      --btn-icon-x: 17px;
+      --btn-text-gap: 12px;
+      padding: 12px 14px; font-size: 0.94rem;
+    }
+    .mobile-view .footer-wrap {
+      margin-top: auto; padding-top: 12px; padding-bottom: env(safe-area-inset-bottom);
+      transform: translateY(-10px);
+    }
+    .mobile-view .footer-wrap img { max-height: 38px; }
+
+    /* DESKTOP (sem scroll) */
+    @media (min-width: 769px) {
+      html, body { height: 100vh; overflow: hidden; }
+      .mobile-view { display: none; }
+      .desktop-view { display: flex; width: 100%; height: 100vh; overflow: hidden; }
+      .desktop-view .sidebar { display: block; width: 18%; height: 100%; }
+      .desktop-view .sidebar img { object-position: 74% top; }
+      .desktop-view .main-area { height: 100vh; padding: 0 24px 12px; }
+      .desktop-view .bg-layer {
+        background-image: linear-gradient(rgba(0,0,0,0.92), rgba(0,0,0,0.92)), url('./assets/fundo.jpg');
+      }
+      .desktop-view .content-layer { justify-content: space-between; }
+      .desktop-view .header-app { padding-top: 24px; }
+      .desktop-view .img-newton { height: 155px; width: auto; max-width: 100%; object-fit: contain; transform: translateY(5px); }
+      .desktop-view .img-logo { height: 128px; width: auto; max-width: 92%; object-fit: contain; margin-top: 27px; }
+      .desktop-view .professor { font-size: 2.1rem; transform: translateY(0px); }
+      .desktop-view .menu-grid {
+        width: 100%; max-width: 940px;
+        margin-top: 0px;
+        display: flex; flex-direction: column; gap: 32px;
+      }
+      .desktop-view .btn-row { display: flex; justify-content: center; gap: 32px; width: 100%; }
+      .desktop-view .btn-row .btn-card {
+        --btn-icon-x: 16px;
+        --btn-text-gap: 10px;
+        flex: 1 1 0; max-width: 313px;
+        padding: 14px 16px; font-size: 0.96rem;
+      }
+      .desktop-view .footer-wrap { margin-top: 70px; transform: translateY(-14px); }
+      .desktop-view .footer-wrap img { height: 60px; width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <aside class="sidebar">
-      <img src="/assets/barra_lateral.jpeg" alt="Grandes Físicos" />
-    </aside>
-    <main class="main-content">
-      <header class="header-app">
-        <img src="/assets/Newton_index_2_Transparente.png" alt="Isaac Newton" class="img-newton" />
-        <img src="/assets/logo_FISICAEDUC_INDEX_02_TRANSPARENTE.png" alt="Física Educ" class="img-logo" />
-        <div class="professor"></div>
-      </header>
-      <nav class="menu-botoes" aria-label="Menu de materiais">
-        <a href="listas/" class="btn-card">
-          <span class="icone">🎯</span>
-          <span>Listas</span>
-        </a>
-        <a href="trabalho-escrito/" class="btn-card">
-          <span class="icone">📖</span>
-          <span>Trabalho Escrito</span>
-        </a>
-        <a href="conteudo-de-sala/" class="btn-card">
-          <span class="icone">📝</span>
-          <span>Conteúdo de Sala</span>
-        </a>
-        <a href="roteiro-de-estudos/" class="btn-card">
-          <span class="icone">📊</span>
-          <span>Roteiro de Estudos</span>
-        </a>
-        <a href="livros-e-apostilas/" class="btn-card">
-          <span class="icone">📚</span>
-          <span>Livros e Apostilas</span>
-        </a>
-        <a href="aprofundamento/" class="btn-card">
-          <span class="icone">✨</span>
-          <span>Aprofundamento</span>
-        </a>
-        <a href="teste-vocacional/" class="btn-card">
-          <span class="icone">📊</span>
-          <span>Teste Vocacional</span>
-        </a>
-      </nav>
-      <footer class="rodape-img-wrap">
-        <img src="/assets/RODAPÉ_INDEX_TRANSPARENTE.png" alt="fisicaeduc.com.br" />
-      </footer>
+  <div class="mobile-view app-shell">
+    <aside class="sidebar"><img src="./assets/barra_lateral.jpeg" alt="Faixa Lateral" /></aside>
+    <main class="main-area">
+      <div class="bg-layer"></div>
+      <div class="content-layer">
+        <header class="header-app">
+          <img src="./assets/newton_index.png" alt="Newton" class="img-newton" />
+          <img src="./assets/logo_fisicaeduc_index.png" alt="Física Educ" class="img-logo" />
+          <div class="professor"></div>
+        </header>
+        <nav class="menu-list">
+          <a href="listas/" class="btn-card"><span class="icone">🎯</span><span class="btn-label-txt">Listas</span></a>
+          <a href="conteudo-de-sala/" class="btn-card"><span class="icone">📝</span><span class="btn-label-txt">Conteúdo de Sala</span></a>
+          <a href="roteiro-de-estudos/" class="btn-card"><span class="icone">📊</span><span class="btn-label-txt">Roteiro de Estudos</span></a>
+          <a href="livros-e-apostilas/" class="btn-card"><span class="icone">📚</span><span class="btn-label-txt">Livros e Apostilas</span></a>
+          <a href="aprofundamento/" class="btn-card"><span class="icone">✨</span><span class="btn-label-txt">Aprofundamento</span></a>
+          <a href="teste-vocacional/" class="btn-card"><span class="icone">📊</span><span class="btn-label-txt">Teste Vocacional</span></a>
+        </nav>
+        <footer class="footer-wrap"><img src="./assets/rodape_index.png" alt="fisicaeduc.com.br" /></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="desktop-view app-shell">
+    <aside class="sidebar"><img src="./assets/barra_lateral.jpeg" alt="Faixa Lateral" /></aside>
+    <main class="main-area">
+      <div class="bg-layer"></div>
+      <div class="content-layer">
+        <header class="header-app">
+          <img src="./assets/newton_index.png" alt="Newton" class="img-newton" />
+          <img src="./assets/logo_fisicaeduc_index.png" alt="Física Educ" class="img-logo" />
+          <div class="professor"></div>
+        </header>
+        <nav class="menu-grid">
+          <div class="btn-row">
+            <a href="listas/" class="btn-card"><span class="icone">🎯</span><span class="btn-label-txt">Listas</span></a>
+            <a href="conteudo-de-sala/" class="btn-card"><span class="icone">📝</span><span class="btn-label-txt">Conteúdo de Sala</span></a>
+            <a href="roteiro-de-estudos/" class="btn-card"><span class="icone">📊</span><span class="btn-label-txt">Roteiro de Estudos</span></a>
+          </div>
+          <div class="btn-row">
+            <a href="livros-e-apostilas/" class="btn-card"><span class="icone">📚</span><span class="btn-label-txt">Livros e Apostilas</span></a>
+            <a href="aprofundamento/" class="btn-card"><span class="icone">✨</span><span class="btn-label-txt">Aprofundamento</span></a>
+            <a href="teste-vocacional/" class="btn-card"><span class="icone">📊</span><span class="btn-label-txt">Teste Vocacional</span></a>
+          </div>
+        </nav>
+        <footer class="footer-wrap"><img src="./assets/rodape_index.png" alt="fisicaeduc.com.br" /></footer>
+      </div>
     </main>
   </div>
 </body>
